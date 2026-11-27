@@ -85,6 +85,18 @@ function paintText(ctx, root, pr) {
       ctx.restore();
       continue;
     }
+    // scripts whose letters join or reorder (Arabic, Hebrew, Indic, Thai…) are drawn as one run,
+    // because a single glyph loses its joined form
+    if (/[֐-ࣿऀ-෿฀-໿က-႟]/.test(text)) {
+      range.selectNodeContents(node);
+      const r = range.getBoundingClientRect(), rtl = /[֐-ࣿ]/.test(text);
+      ctx.save();
+      ctx.direction = rtl ? 'rtl' : 'ltr';
+      ctx.textAlign = rtl ? 'right' : 'left';
+      ctx.fillText(text.trim(), (rtl ? r.right : r.left) - pr.left, r.top - pr.top + ascent);
+      ctx.restore();
+      continue;
+    }
     // one glyph at a time, each at the position the browser gave it: spacing, kerning and tabular
     // figures all come out the same as on the page
     for (let i = 0; i < text.length; i++) {
