@@ -37,7 +37,7 @@ const PORT = 9335;
 const chrome = spawn(CHROME, ['--headless=new', '--no-sandbox', `--remote-debugging-port=${PORT}`,
   `--user-data-dir=${path.join(os.tmpdir(), 'lofi-now-prof')}`, 'about:blank'], { stdio: 'ignore' });
 let target;
-for (let i = 0; i < 60 && !target; i++) {
+for (let i = 0; i < 240 && !target; i++) { // up to a minute: the first start can build a font cache
   await sleep(250);
   try { target = (await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json()).find(t => t.type === 'page'); } catch {}
 }
