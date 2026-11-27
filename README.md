@@ -8,6 +8,8 @@ tears leaves off the trees. Eight cities have their own hand-drawn scene; every 
 
 Save the poster as an image or a six-second video, or embed it live on your own site.
 
+Built on the engine behind [Pixel Plays](https://github.com/amirmushichge/pixel-plays), small browser games as isometric pixel dioramas.
+
 **Live:** https://amirmushichge.github.io/lofi-weather/
 
 ## Run it
