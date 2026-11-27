@@ -112,6 +112,12 @@ body.embed { background: transparent; }
 body.embed #dock { display: none; }
 body.embed #wrap { padding: 0; min-height: 0; display: block; }
 body.embed #poster { width: min(100vw, calc(100vh * var(--r))); margin: 0 auto; }
+body.wallpaper { overflow: hidden; }
+body.wallpaper #poster { width: 100vw; height: 100vh; aspect-ratio: auto; }
+/* screens taller than 9:16 keep the scene in the middle of the free space */
+body.wallpaper #poster[data-format="story"] #sky, body.wallpaper #poster[data-format="story"] #c { top: calc(36 * var(--u) + max(0px, (100vh - 177.78vw) / 2)); }
+/* clock=0: a still that updates hourly, where a frozen clock would mislead */
+body.noclock #clock { display: none; }
 @media (max-width: 600px) {
   #wrap { justify-content: flex-start; padding: 16px; }
   #poster { width: calc(100vw - 32px); }

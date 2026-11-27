@@ -114,8 +114,17 @@ function flashDone(button, text) {
   document.getElementById('announce').textContent = text;
   setTimeout(() => { button.classList.remove('done'); span.textContent = before; }, 1800);
 }
+// wallpaper mode: pick the layout closest to the screen's shape, then stretch it to the exact shape
+function fitWallpaper() {
+  const r = innerWidth / innerHeight;
+  const name = r < .7 ? 'story' : r < .9 ? 'poster' : r < 1.3 ? 'square' : 'banner';
+  if (name !== format) setFormat(name);
+  nodes.poster.style.setProperty('--r', String(r));
+  requestAnimationFrame(fitBig);
+}
 function exportCanvas() {
-  const [w, h] = FORMATS[format].size, out = document.createElement('canvas');
+  const wall = document.body.classList.contains('wallpaper');
+  const w = FORMATS[format].size[0], h = wall ? Math.round(w * innerHeight / innerWidth) : FORMATS[format].size[1], out = document.createElement('canvas');
   out.width = w; out.height = h;
   return out;
 }

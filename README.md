@@ -34,6 +34,19 @@ Open the page, choose a city and a format, then **Share → Copy embed code**. Y
 
 An embed always shows the live sky.
 
+## Use it as a wallpaper
+
+Add `&wallpaper=1` to any link and the poster fills the whole screen at any shape, with no controls. It keeps updating on its own.
+
+- **Desktop, live:** on Windows, [Lively Wallpaper](https://www.rocksdanister.com/lively/) can show a web page as the wallpaper; on a Mac, [Plash](https://sindresorhus.com/plash) does the same. Give it a link such as `https://amirmushichge.github.io/lofi-weather/?city=Tokyo&wallpaper=1`.
+- **Phone home screen:** open the site, then Share → Add to Home Screen. It opens full screen, like an app.
+- **Phone or desktop wallpaper that updates every hour:** every hand-drawn city is rendered fresh once an hour at a fixed address:
+
+  `https://amirmushichge.github.io/lofi-weather/now/<city>-phone.png` (1080 wide, phone shape)
+  `https://amirmushichge.github.io/lofi-weather/now/<city>-desktop.png` (1920 × 1200)
+
+  where `<city>` is `mostar`, `london`, `reykjavik`, `new-york`, `tokyo`, `dubai`, `singapore` or `sydney`. On an iPhone, a Shortcuts automation can fetch the image and set it as the wallpaper on a schedule.
+
 ## URL parameters
 
 | Parameter | Values | |
@@ -44,6 +57,8 @@ An embed always shows the live sky.
 | `w` | `clear`, `heat`, `cloudy`, `overcast`, `fog`, `drizzle`, `rain`, `downpour`, `storm`, `snow`, `blizzard` | preview a sky |
 | `t` | `dawn`, `noon`, `dusk`, `night` | preview a time of day |
 | `embed` | `1` | the poster alone, without controls |
+| `wallpaper` | `1` | the poster fills the screen at any shape, without controls |
+| `clock` | `0` | hide the clock (for stills that update hourly) |
 
 ## How it is built
 
@@ -61,6 +76,8 @@ js/life.js            people, pigeons, smoke, rain, snow, wind
 js/draw.js            every frame: weather grading, sky, clouds, lights, poster colours
 js/share.js           formats, image and video export, embed code, links
 js/main.js            start-up and the frame loop
+tools/render-now.mjs  renders the hourly wallpaper images in headless Chrome
+.github/workflows/    publishes the site and the hourly images to GitHub Pages
 ```
 
 ## Add your city

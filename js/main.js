@@ -2,8 +2,12 @@
 /* ---------- boot ---------- */
 // url parameters: ?city=Tokyo or ?name=Paris&lat=48.85&lon=2.35, then &w=rain&t=dusk&format=story&embed=1
 const params = new URLSearchParams(location.search);
-const embedded = !!params.get('embed');
+// wallpaper=1: the poster fills the whole screen at any shape, for live wallpapers and home-screen apps
+const wallpaper = !!params.get('wallpaper');
+const embedded = !!params.get('embed') || wallpaper;
 if (embedded) document.body.classList.add('embed');
+if (wallpaper) document.body.classList.add('wallpaper');
+if (params.get('clock') === '0') document.body.classList.add('noclock');
 if (PEOPLE_MODES.includes(params.get('people'))) people = params.get('people');
 if (!embedded) {
   if (params.get('w') in LAB) WX.lab = params.get('w');
@@ -12,6 +16,7 @@ if (!embedded) {
 let savedFormat = null;
 try { savedFormat = localStorage.getItem('pixel-weather:format'); } catch { /* a convenience only */ }
 setFormat(params.get('format') || (embedded ? 'poster' : savedFormat) || 'poster');
+if (wallpaper) { fitWallpaper(); addEventListener('resize', fitWallpaper); }
 syncLab();
 addEventListener('resize', fitBig);
 document.fonts.ready.then(fitBig);
