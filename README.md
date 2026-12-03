@@ -10,7 +10,7 @@ Save the poster as an image or a six-second video, or embed it live on your own 
 
 Built on the engine behind [Pixel Plays](https://github.com/amirmushichge/pixel-plays), small browser games as isometric pixel dioramas.
 
-**Live:** https://amirmushichge.github.io/lofi-weather/
+**Live:** https://weather.amirmushich.com/
 
 ## Run it
 
@@ -27,7 +27,7 @@ Then open http://127.0.0.1:5302.
 Open the page, choose a city and a format, then **Share → Copy embed code**. You get an iframe like this:
 
 ```html
-<iframe src="https://amirmushichge.github.io/lofi-weather/?city=Tokyo&format=square&embed=1"
+<iframe src="https://weather.amirmushich.com/?city=Tokyo&format=square&embed=1"
         title="Lo-Fi Weather: Tokyo" loading="lazy"
         style="width:100%;max-width:540px;aspect-ratio:1080/1080;border:0"></iframe>
 ```
@@ -38,12 +38,12 @@ An embed always shows the live sky.
 
 Add `&wallpaper=1` to any link and the poster fills the whole screen at any shape, with no controls. It keeps updating on its own.
 
-- **Desktop, live:** on Windows, [Lively Wallpaper](https://www.rocksdanister.com/lively/) can show a web page as the wallpaper; on a Mac, [Plash](https://sindresorhus.com/plash) does the same. Give it a link such as `https://amirmushichge.github.io/lofi-weather/?city=Tokyo&wallpaper=1`.
+- **Desktop, live:** on Windows, [Lively Wallpaper](https://www.rocksdanister.com/lively/) can show a web page as the wallpaper; on a Mac, [Plash](https://sindresorhus.com/plash) does the same. Give it a link such as `https://weather.amirmushich.com/?city=Tokyo&wallpaper=1`.
 - **Phone home screen:** open the site, then Share → Add to Home Screen. It opens full screen, like an app.
 - **Phone or desktop wallpaper that updates every hour:** every hand-drawn city is rendered fresh once an hour at a fixed address:
 
-  `https://amirmushichge.github.io/lofi-weather/now/<city>-phone.png` (1080 wide, phone shape)
-  `https://amirmushichge.github.io/lofi-weather/now/<city>-desktop.png` (1920 × 1200)
+  `https://weather.amirmushich.com/now/<city>-phone.png` (1080 wide, phone shape)
+  `https://weather.amirmushich.com/now/<city>-desktop.png` (1920 × 1200)
 
   where `<city>` is `mostar`, `london`, `reykjavik`, `new-york`, `tokyo`, `dubai`, `singapore` or `sydney`. On an iPhone, a Shortcuts automation can fetch the image and set it as the wallpaper on a schedule.
 

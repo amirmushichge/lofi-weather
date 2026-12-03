@@ -1,7 +1,7 @@
 one_liner: "The weather in any city, right now, drawn as an isometric pixel poster."
 tags: [tool, pixel-art, weather, open-source]
 kind: tool
-demo_url: https://amirmushichge.github.io/lofi-weather/
+demo_url: https://weather.amirmushich.com/
 publishable: false
 project: null
 product_signal: raised

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://weather.amirmushich.com/</loc><changefreq>hourly</changefreq></url>
+  <url><loc>https://weather.amirmushich.com/?city=Tokyo</loc></url>
+  <url><loc>https://weather.amirmushich.com/?city=New%20York</loc></url>
+  <url><loc>https://weather.amirmushich.com/?city=London</loc></url>
+  <url><loc>https://weather.amirmushich.com/?city=Reykjav%C3%ADk</loc></url>
+  <url><loc>https://weather.amirmushich.com/?city=Mostar</loc></url>
+  <url><loc>https://weather.amirmushich.com/?city=Dubai</loc></url>
+  <url><loc>https://weather.amirmushich.com/?city=Singapore</loc></url>
+  <url><loc>https://weather.amirmushich.com/?city=Sydney</loc></url>
+</urlset>

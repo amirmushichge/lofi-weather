@@ -1,0 +1,16 @@
+# Lo-Fi Weather
+
+> The weather in any city, right now, drawn as a small isometric pixel poster. Free, open source (MIT), made by Amir Mushich (https://amirmushich.com).
+
+- Site: https://weather.amirmushich.com/
+- Code: https://github.com/amirmushichge/lofi-weather
+- Weather data: Open-Meteo (current conditions by city coordinates)
+
+## What it does
+- Pick any city; the scene shows its current weather (rain, snow, fog, storm, wind, heat, clear) and time of day.
+- Eight cities have hand-built scenes: Mostar, London, Reykjavík, New York, Tokyo, Dubai, Singapore, Sydney. Other cities get a generic town square.
+- Export as PNG or a short video in 4:5, 1:1, 9:16 or 16:9, or embed it on a site.
+
+## Wallpapers
+- Live wallpaper page: https://weather.amirmushich.com/?city=Tokyo&wallpaper=1
+- Fresh images every hour: https://weather.amirmushich.com/now/<city>-phone.png and /now/<city>-desktop.png (list: /now/index.json)
